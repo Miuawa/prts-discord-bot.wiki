@@ -4,7 +4,7 @@
 
 PRTS is an **unofficial, Arknights-themed Discord bot**. Its instant commands (operator cards, tier list, farming, recruitment, music and more) are answered by the bot itself, with no AI needed. `/prts` chat goes to an AI of your choice: a Claude Code session on your PC, the Anthropic API, or any OpenAI-compatible model, including one you run yourself.
 
-This wiki describes **version 0.2.1**.
+This wiki describes **version 0.2.2**.
 
 ## Archive index
 

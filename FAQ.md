@@ -35,5 +35,8 @@ The Windows launchers exist but haven't been tested on Windows yet. Linux with s
 **Will the roleplay module stay as it is?**
 No, it's going to be redesigned, so its commands may change.
 
+**Where is the code for a command?**
+Since 0.2.2, each instant Arknights command has its own file in [`src/ark/`](https://github.com/Miuawa/prts-discord-bot/tree/main/src/ark) (for example `src/ark/operator.ts` for `/operator`), and `src/ark.ts` routes commands, buttons and menus to them. `/events`, `/enemy`, `/stage`, `/compare`, `/materials` and `/remind` are in `src/arkplus.ts`, and `/music` is in `src/music.ts`.
+
 **How can I help?**
 Bug reports and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/Miuawa/prts-discord-bot/blob/main/CONTRIBUTING.md). For security problems, see [SECURITY.md](https://github.com/Miuawa/prts-discord-bot/blob/main/SECURITY.md). If you'd like to say thanks: [Ko-fi](https://ko-fi.com/miuawa).
