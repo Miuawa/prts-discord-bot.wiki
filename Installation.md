@@ -78,11 +78,12 @@ Quick test: `bun src/bot.ts`. For everyday use:
 ```bash
 linux/install.sh                                        # add --no-narrator --no-llama for API-only
 systemctl --user enable --now prts-bot.service
+systemctl --user enable --now prts-backup.timer         # nightly backup, see Backups
 systemctl --user enable --now prts-narrator.service     # only for claude-code / auto
 systemctl --user enable --now llama-server.service      # only for a local llama.cpp model
 ```
 
-Watch the narrator with `tmux attach -t prts-narrator` (detach with `Ctrl-b d`). Logs: `journalctl --user -u prts-bot -f`.
+Prefer containers? See [[Docker]] (optional). Watch the narrator with `tmux attach -t prts-narrator` (detach with `Ctrl-b d`). Logs: `journalctl --user -u prts-bot -f`.
 
 **Windows** (not yet tested on Windows; reports welcome):
 

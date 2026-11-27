@@ -5,6 +5,8 @@
 - [[Configuration]]
 - [[Commands]]
 - [[Modules]]
+- [[Backups]]
+- [[Docker]]
 - [[Troubleshooting]]
 - [[FAQ]]
 

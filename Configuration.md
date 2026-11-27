@@ -63,6 +63,7 @@ PRTS_MODEL=<model id>
 | `PRTS_NARRATOR_MODEL` | `sonnet` | Model the launchers pass to `claude --model`. |
 | `PRTS_LAUNCHER` | unset | `1` lets `src/server.ts` connect to the bot. Set by the launchers only. |
 | `PRTS_BRIDGE_PORT` | `47823` | Port of the local bridge (127.0.0.1 only). |
+| `PRTS_BRIDGE_HOST` | `127.0.0.1` | Bridge address. Only the [[Docker]] image changes it; leave it unset otherwise. |
 
 ## Modules
 
@@ -72,6 +73,17 @@ PRTS_MODEL=<model id>
 | `PRTS_MODULES_DIR` | `<repo>/modules` | Where modules are looked up. |
 
 Module settings (`RP_*` for roleplay) are on the [[Modules]] page.
+
+## Backups (Linux)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_BACKUP_DIR` | `~/PRTS-backups/bot` | Where nightly backups go (they hold the token: keep private). |
+| `PRTS_BACKUP_KEEP` | `7` | How many to keep. |
+| `PRTS_BACKUP_EXTRA` | empty | More files or folders to include, space-separated. |
+| `PRTS_BACKUP_GPG_RECIPIENT` | empty | Encrypt each backup to this gpg public key. |
+
+See [[Backups]].
 
 ## Local model unit (Linux)
 

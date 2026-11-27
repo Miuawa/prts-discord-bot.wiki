@@ -35,6 +35,9 @@ It needs its vision projector (mmproj). On a small GPU, lower the context (for e
 ### The local model spends its whole reply "thinking"
 Add `PRTS_EXTRA_BODY={"chat_template_kwargs":{"enable_thinking":false}}` (or the `RP_` version).
 
+### PRTS Control shows the backup in red or yellow
+Red: the last backup failed; press **Logs** in the Backups row (or `journalctl --user -u prts-backup.service`). Yellow: the timer is off or the newest backup is older than 36 hours; tick **Nightly**. See [[Backups]].
+
 ### Where are the logs?
 Linux: `journalctl --user -u prts-bot -f` and `logs/narrator.log`, or the **Logs** button in PRTS Control. Windows: `logs\bot.log`.
 

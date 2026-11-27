@@ -32,6 +32,12 @@ Community sheets refresh every 6 hours. `/events announce` posts new stories, ev
 **Does it run on Windows?**
 The Windows launchers exist but haven't been tested on Windows yet. Linux with systemd is the tested path. PRTS Control is Linux-only.
 
+**Can I run it in Docker?**
+Yes, optionally: see [[Docker]]. Only the bot goes in the container; the Claude Code narrator and a local model stay on the host. systemd stays the default.
+
+**Is my data backed up?**
+On Linux, if you enable `prts-backup.timer`: settings, saved data and the token, every night, kept private. See [[Backups]].
+
 **Will the roleplay module stay as it is?**
 No, it's going to be redesigned, so its commands may change.
 

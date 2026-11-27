@@ -55,6 +55,8 @@ modules/control/linux/install.sh                 # app-menu entry + start at log
 modules/control/linux/install.sh --no-autostart  # app-menu entry only
 ```
 
+A **Backups** row shows the last nightly backup and the next one, with Back up now, a Nightly checkbox, Logs and the backup folder (see [[Backups]]).
+
 Tray colours: green = all running, yellow = some, red = all off. Pick the services in `~/.config/prts-control/services.json` (copy it from `modules/control/linux/services.json`). No logo ships with the repo. There is no Windows version. Details: [modules/control/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/control/README.md).
 
 ## Local model backend
