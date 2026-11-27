@@ -1,0 +1,196 @@
+# Commands
+
+> `[PRTS]` Function list retrieved. Every command below matches `/help` in Discord.
+
+Most commands take `private: True`, so only you see the reply. Names of operators, materials, stages, enemies and wiki pages **autocomplete** as you type. Long replies get page buttons (◀ 1/N ▶).
+
+**Contents:** [Conversation](#conversation-ai) · [Arknights records](#arknights-records) · [Utilities](#utilities) · [Audio](#audio) · [Roleplay](#roleplay-module)
+
+---
+
+## Conversation (AI)
+
+### `/prts message:<anything>`
+The only core command answered by the AI. Ask about Arknights story and characters, game mechanics, or anything else. PRTS searches the wiki, the story scripts and the web when needed, and cites sources. A "Retrieving records..." reply comes first for long questions.
+
+```
+/prts message: What is Originium?
+/prts message: Good morning, PRTS
+```
+
+### Ask PRTS (message command)
+Right-click a message → **Apps** → **Ask PRTS**. PRTS gets that message, its author and its attachments.
+
+---
+
+## Arknights records
+
+### `/operator name:<operator>`
+A compact, wiki-style card: rarity, class, branch, position, faction, trait, summons, tags, how to get them, tier, alternate versions, modules with a rating, and E2 art. Buttons open **Modules**, **Outfits**, **Base skills** and **Materials**, plus links to the wiki, Myrtle, story records and voice lines. For NPCs it shows a wiki summary and story appearances.
+```
+/operator name: Texas
+```
+
+### `/skin operator:<operator> [outfit:<outfit>]`
+Without `outfit`: a menu and a list of every outfit with its line, how to get it, the artist, and which have animated art or chibis. With `outfit`: the full art, artist, release date and links.
+```
+/skin operator: Reed the Flame Shadow
+/skin operator: Necrass outfit: Default outfit (Elite 2)
+```
+
+### `/tier [tier:] [class:] [operator:]`
+The fan-made AK Tier List (global server, full investment). No options: every grade, one page each. `tier` (EX to C-) and `class` filter. `operator` shows one operator's grade, the sheet's assessment and rating history. Refreshed every 6 hours.
+```
+/tier tier: S+
+/tier class: Medic
+/tier operator: Texas the Omertosa
+```
+
+### `/farm material:<material>`
+The 10 most sanity-efficient stages for a material, with relative efficiency and drop rate (PeterYR sheet, Penguin Statistics data).
+```
+/farm material: Device
+```
+
+### `/recruit tags:<tag, tag, ...>`
+Enter up to 5 recruitment tags, separated by commas. PRTS lists every combination that guarantees a 4★ or better (9:00:00 timer), plus 1★ Robot combos.
+```
+/recruit tags: Top Operator, Defender, Slow
+```
+
+### `/base [operator:] [team:] [facility:]`
+Base (RIIC) skills and team combos. `operator`: their base skills, best facilities and the teams they fit. `team`: a combo's effect in plain words and its members. `facility` (Multi-facility, Control Center, Factory, Trading Post): every combo for it. No option: an overview.
+```
+/base operator: Proviso
+/base facility: Trading Post
+```
+
+### `/materials operator:<name> [goal:]`
+Materials and LMD for a goal: Elite 1, Elite 2, skill levels 2 to 7, all masteries, all modules, or everything. Buttons switch goals.
+```
+/materials operator: Exusiai goal: All masteries (M3)
+```
+
+### `/compare operator1:<name> operator2:<name>`
+Two operators side by side: maximum stats, tier, modules with their community grade, and the tier sheet's verdict, in Operator 1 | Compare | Operator 2 tabs.
+```
+/compare operator1: Saria operator2: Hoshiguma
+```
+
+### `/stage name:<code or name>`
+Sanity cost, recommended level, drops and rates, first-clear rewards, and the enemies (Leaders first).
+```
+/stage name: 4-6
+```
+
+### `/enemy name:<enemy>`
+The enemy handbook: class, type, attack, HP, ATK, DEF, RES, speed, range, weight, immunities and abilities, plus stronger stage versions. Some story characters show their wiki portrait; multi-version enemies get buttons.
+```
+/enemy name: Originium Slug
+```
+
+### `/events schedule [show:]` · `/events announce [channel:] [off:]`
+`schedule` lists running and upcoming events and headhunting banners with countdowns, in your own time zone. `show` picks events only, banners only, or both.
+`announce` (needs **Manage Server**) picks the channel for automatic posts: new story chapters and events, and banners when they start and a day before they end. No channel shows the current setting; `off: True` stops the posts.
+```
+/events schedule show: Headhunting banners only
+/events announce channel: #news
+```
+
+### `/wiki query:<anything>`
+The best matching page on the [Arknights Terra Wiki](https://arknights.wiki.gg): picture, summary, key facts, section links and related pages.
+```
+/wiki query: Kazdel
+```
+
+### `/story query:<stage code, title or event>`
+Finds an EN story chapter with a short synopsis and a link to [Timo's story reader](https://arknights.timo.beer).
+```
+/story query: 15-12
+```
+
+### `/myrtle ...`
+Public player data from [myrtle.moe](https://myrtle.moe). `player:` takes a name, Name#1234, a UID or a myrtle.moe link; `user:` takes a Discord user who linked their account.
+
+| Subcommand | Shows |
+|---|---|
+| `profile [player:] [user:]` | Level, server, score and grade, rank, supports, roster stats |
+| `roster [player:] [user:] [operator:] [sort:] [rarity:] [class:]` | Top builds, or one operator's build |
+| `pulls [player:] [user:] [banner:]` | Public headhunting history, pity, 6★/5★ rates |
+| `inventory [player:] [user:] [item:]` | Public item inventory |
+| `lookback [player:] [user:]` | Progress snapshots over time |
+| `showcase [player:] [user:]` | Favourite operators, enemies, outfits and tier lists |
+| `plans [player:] [user:]` | Public operator plans |
+| `search name:` | Find players by in-game name |
+| `leaderboard [sort:] [server:]` | Top 15 by total or one category |
+| `link player:` / `unlink` | Link your Discord account, so commands default to you |
+
+```
+/myrtle link player: Doctor#1234
+/myrtle roster sort: Masteries
+```
+
+### `/help command: links`
+Useful sites: the wiki, story reader, Myrtle, Penguin Statistics, planners, and the community sheets PRTS uses.
+
+---
+
+## Utilities
+
+### `/roll dice | coin | choose`
+- `dice [dice:] [reason:]`: default 1d20. Several dice and modifiers (`2d6+3`, `1d20+1d4-1`), keep highest/lowest (`4d6kh3`, `2d20kl1`), percentile (`d%`). Up to 100 dice.
+- `coin [count:] [call:] [heads:] [reason:]`: up to 100 coins with a tally; `heads: 70` weights the coin.
+- `choose options:<a | b | c> [reason:]`: PRTS picks one, without hesitation.
+```
+/roll dice dice: 4d6kh3 reason: Strength
+/roll choose options: tea | coffee | juice
+```
+
+### `/remind add in:<time> message:<text>` · `list` · `cancel id:<n>`
+PRTS posts the reminder in the same channel and mentions you, or sends a DM if the channel can't be reached. Up to 25 pending reminders each.
+```
+/remind add in: 2h message: Collect base production
+```
+
+### `/status`
+Private: whether the narrator is connected, which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime.
+
+### `/help [command:]`
+All commands with a menu, or one command's details and examples.
+
+---
+
+## Audio
+
+### `/music ...`
+Join a voice channel first. Each song gets a now-playing panel with buttons; actions are logged with who did them.
+
+| Subcommand | What it does |
+|---|---|
+| `play [song:] [file:] [shuffle:] [next:]` | A YouTube, SoundCloud or Spotify link, playlist, search words, an uploaded file, a music-folder file, or `all` |
+| `search query: [type:]` | Pick songs or a playlist from YouTube results |
+| `radio [seed:]` | A YouTube Mix of similar songs |
+| `artist name: [count:]` | Shuffle songs by an artist |
+| `nowplaying` · `queue` · `history [count:]` | The panel, what's next, what played |
+| `skip [count:]` · `skipto position:` | Skip songs |
+| `move from: to:` · `remove position:` · `replay [position:]` | Edit the queue |
+| `pause` · `resume` · `loop` · `shuffle` · `clear` · `stop` | Playback control |
+| `lyrics [song:] [artist:]` | Post the lyrics in the chat |
+| `list [filter:]` | Songs in the music folder |
+
+```
+/music play song: arknights ost
+/music skip
+```
+
+### `/music voice operator:<name> [line:] [language:]`
+Plays an operator's official voice line (random unless you pick) and shows its text. Languages: Japanese (default), English, Chinese, Korean. Stop the music player first if it is using the channel.
+```
+/music voice operator: Amiya line: Greeting language: English
+```
+
+---
+
+## Roleplay (module)
+
+Only present when the [[Modules#roleplay]] module is enabled. `/rp act`, `ooc`, `join`, `recap`, `afk`, `players`, `pause`, `resume`, `reminders`, `setchannel`, `removechannel`, `channels`. See the module page; this system is going to be redesigned.

@@ -1,0 +1,39 @@
+# FAQ
+
+> `[PRTS]` Frequently requested records.
+
+**Is this an official Arknights bot?**
+No. It's an unofficial fan project, not affiliated with Hypergryph, Studio Montagne, Yostar, Anthropic or Discord. It ships no game assets or story text; data is fetched at runtime from public community sources.
+
+**Do I need an AI to use PRTS?**
+No. Every command except `/prts`, "Ask PRTS" and the AI parts of `/rp` works without one.
+
+**Which AI should I pick?**
+With a Claude Pro/Max plan, `claude-code` costs nothing extra. Without one, `anthropic` (pay per token) gives the best answers, and `openai-compatible` with a local model is free if your GPU can run one. `auto` mixes Claude Code and a fallback.
+
+**Does it cost anything?**
+The bot is free (Apache 2.0) and nothing is locked. AI usage is billed by whoever provides it.
+
+**Who can use the bot?**
+Only the users you allow in `access.json`. Others are told they are not authorized.
+
+**Can the AI change my files or settings because someone asked in Discord?**
+It shouldn't. Discord messages reach the AI as untrusted input, and the narrator is told never to change access, files or settings on request. Keep Claude Code's permission prompts on.
+
+**Can replies ping @everyone?**
+No. Replies can mention users, never `@everyone`, `@here` or roles.
+
+**Where does the game data come from?**
+EN game data tables from the ArknightsAssets mirror, the Arknights Terra Wiki, Timo's story reader, Myrtle, and fan-made Google Sheets (tier list, module ratings, farming, RIIC). See the README's [Credits](https://github.com/Miuawa/prts-discord-bot#credits).
+
+**How fresh is the data?**
+Community sheets refresh every 6 hours. `/events announce` posts new stories, events and banners automatically.
+
+**Does it run on Windows?**
+The Windows launchers exist but haven't been tested on Windows yet. Linux with systemd is the tested path. PRTS Control is Linux-only.
+
+**Will the roleplay module stay as it is?**
+No, it's going to be redesigned, so its commands may change.
+
+**How can I help?**
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/Miuawa/prts-discord-bot/blob/main/CONTRIBUTING.md). For security problems, see [SECURITY.md](https://github.com/Miuawa/prts-discord-bot/blob/main/SECURITY.md). If you'd like to say thanks: [Ko-fi](https://ko-fi.com/miuawa).

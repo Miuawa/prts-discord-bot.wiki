@@ -1,0 +1,102 @@
+# Configuration
+
+> `[PRTS]` Displaying terminal parameters. Secrets are never shown in this archive.
+
+Settings are read from, in order (the first one that sets a variable wins):
+
+1. the real environment,
+2. the repo's `.env` (or the file in `PRTS_ENV_FILE`),
+3. `~/.claude/channels/discord/.env`.
+
+Copy [`.env.example`](https://github.com/Miuawa/prts-discord-bot/blob/main/.env.example) to `.env` to start. Keep the token and API keys in the third file, outside the repo. Restart the bot after a change.
+
+## Discord
+
+| Variable | Default | What it does |
+|---|---|---|
+| `DISCORD_BOT_TOKEN` | required | The bot token. |
+| `DISCORD_STATE_DIR` | `~/.claude/channels/discord` | Folder of the token `.env`, `access.json`, `bridge.key` and the attachment inbox. Set it in the real environment. |
+| `DISCORD_ACCESS_MODE` | unset | `static`: read `access.json` once and never write it (pairing off). |
+
+## Who answers `/prts`
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_BACKEND` | `claude-code` | `claude-code`, `anthropic`, `openai-compatible` or `auto`. |
+| `PRTS_AUTO_FALLBACK` | `openai-compatible` | The API backend `auto` uses while no narrator is connected. |
+| `PRTS_MODEL` | `claude-sonnet-5-5` (anthropic) / `local` | Model id. |
+| `PRTS_BASE_URL` | `http://127.0.0.1:8081/v1` | OpenAI-compatible server, up to `/v1`. |
+| `PRTS_API_KEY` | unset | Bearer key for an OpenAI-compatible cloud API. |
+| `ANTHROPIC_API_KEY` / `PRTS_ANTHROPIC_API_KEY` | unset | Anthropic key. |
+| `PRTS_EFFORT` | `medium` | Anthropic effort, `low` to `max`. |
+| `PRTS_TEMPERATURE` | `0.7` | OpenAI-compatible temperature (`none` leaves it out). |
+| `PRTS_MAX_TOKENS` | 16000 (anthropic) / 1400 | Reply length limit. |
+| `PRTS_MAX_TOKENS_FIELD` | `max_tokens` | `max_completion_tokens` for newer OpenAI models. |
+| `PRTS_EXTRA_BODY` | `{}` | JSON merged into OpenAI-compatible requests. |
+| `PRTS_LABEL` | backend name | Model name in logs and `/status`. |
+| `PRTS_VISION` | `auto` | Send image attachments to API models: `auto`, `on`, `off`. |
+| `PRTS_REFUSAL_FALLBACK` | `off` | Anthropic: `on` re-runs a declined turn on a fallback model. |
+| `PRTS_TIMEOUT` | `300` | Seconds to wait for an API model's reply. |
+| `PRTS_MAX_IMAGES` | `4` | Images per message for API models. |
+| `PRTS_PERSONA_FILE` | built-in | Text file with your own `/prts` persona (API backends). |
+| `PRTS_AI_HISTORY` | `<cache>/ai-history.json` | Per-channel history for API backends. |
+| `PRTS_LOG_CHATS` | off | `1` writes AI messages and replies to the bot log. |
+
+### Examples
+
+```ini
+# Anthropic API
+PRTS_BACKEND=anthropic
+PRTS_MODEL=claude-sonnet-5-5
+# ANTHROPIC_API_KEY goes in ~/.claude/channels/discord/.env
+
+# A local llama.cpp, Ollama (:11434/v1) or LM Studio (:1234/v1) server
+PRTS_BACKEND=openai-compatible
+PRTS_BASE_URL=http://127.0.0.1:8081/v1
+PRTS_MODEL=<model id>
+```
+
+## Claude Code narrator
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_NARRATOR_MODEL` | `sonnet` | Model the launchers pass to `claude --model`. |
+| `PRTS_LAUNCHER` | unset | `1` lets `src/server.ts` connect to the bot. Set by the launchers only. |
+| `PRTS_BRIDGE_PORT` | `47823` | Port of the local bridge (127.0.0.1 only). |
+
+## Modules
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_MODULES` | empty | Modules to load, comma-separated, e.g. `roleplay`. |
+| `PRTS_MODULES_DIR` | `<repo>/modules` | Where modules are looked up. |
+
+Module settings (`RP_*` for roleplay) are on the [[Modules]] page.
+
+## Local model unit (Linux)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LLAMA_MODEL` | required for the unit | `-hf` model, e.g. `user/model-GGUF:Q4_K_M`. |
+| `LLAMA_HOST`, `LLAMA_PORT` | `127.0.0.1`, `8081` | Where `llama-server` listens. |
+| `LLAMA_ARGS` | `-c 32768 --parallel 1 -ngl 99` | Extra `llama-server` flags. |
+
+## Arknights data
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_DATA_DIR` | `<repo>/data` | Community sheet copies and `stories.json`. |
+| `PRTS_CACHE_DIR` | `<repo>/cache` | Game data cache, histories, reminders. |
+| `PRTS_STORIES_JSON` | `<data>/stories.json` | Optional story index for `/story`. |
+| `PRTS_STORY_REFRESH_CMD` | unset | Command that rebuilds the story index once a day. |
+| `PRTS_ANNOUNCE_CHANNEL` | unset | A channel ID that always gets automatic posts (besides `/events announce`). |
+| `PRTS_NO_SHEET_REFRESH` | unset | `1` stops pulling the community sheets every 6 hours. |
+| `PRTS_USER_AGENT` | `PRTS-Discord-bot/1.0 (...)` | User-Agent for wiki, sheet and game data requests. |
+| `PRTS_GAMEDATA_URL` | ArknightsAssets mirror | Mirror of the EN game data tables (ends in `/excel/`). |
+
+## Music
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_MUSIC_DIR` | `<repo>/music` | Local music library for `/music`. |
+| `PRTS_YTDLP`, `PRTS_FFPROBE` | `yt-dlp`, `ffprobe` | Program paths. |
