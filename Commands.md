@@ -2,7 +2,7 @@
 
 > `[PRTS]` Function list retrieved. Every command below matches `/help` in Discord.
 
-Most commands take `private: True`, so only you see the reply. Names of operators, materials, stages, enemies and wiki pages **autocomplete** as you type. Long replies get page buttons (◀ 1/N ▶).
+Most commands take `private: True`, so only you see the reply. Names of operators, materials, stages, enemies and wiki pages **autocomplete** as you type. Long replies get page buttons (◀ 1/N ▶). Some functions need a [[Security Clearance]] level (noted below); everything else is open to everyone.
 
 **Contents:** [Conversation](#conversation-ai) · [Arknights records](#arknights-records) · [Utilities](#utilities) · [Audio](#audio) · [Roleplay](#roleplay-module)
 
@@ -11,7 +11,7 @@ Most commands take `private: True`, so only you see the reply. Names of operator
 ## Conversation (AI)
 
 ### `/prts message:<anything>`
-The only core command answered by the AI. Ask about Arknights story and characters, game mechanics, or anything else. PRTS searches the wiki, the story scripts and the web when needed, and cites sources. A "Retrieving records..." reply comes first for long questions.
+The only core command answered by the AI. Ask about Arknights story and characters, game mechanics, or anything else. PRTS searches the wiki, the story scripts and the web when needed, and cites sources. A "Retrieving records..." reply comes first for long questions. Needs clearance 3.
 
 ```
 /prts message: What is Originium?
@@ -19,7 +19,7 @@ The only core command answered by the AI. Ask about Arknights story and characte
 ```
 
 ### Ask PRTS (message command)
-Right-click a message → **Apps** → **Ask PRTS**. PRTS gets that message, its author and its attachments.
+Right-click a message → **Apps** → **Ask PRTS**. PRTS gets that message, its author and its attachments. Needs clearance 3.
 
 ---
 
@@ -89,12 +89,13 @@ The enemy handbook: class, type, attack, HP, ATK, DEF, RES, speed, range, weight
 /enemy name: Originium Slug
 ```
 
-### `/events schedule [show:]` · `/events announce [channel:] [off:]`
+### `/events schedule [show:]` · `/events announce [channel:] [off:] [preview:]`
 `schedule` lists running and upcoming events and headhunting banners with countdowns, in your own time zone. `show` picks events only, banners only, or both.
-`announce` (needs **Manage Server**) picks the channel for automatic posts: new story chapters and events, and banners when they start and a day before they end. No channel shows the current setting; `off: True` stops the posts.
+`announce` picks the channel for automatic bulletins: new story records, and events and headhunting banners when they start, one card each with the type, dates, free and featured operators or the 6★ and 5★ rate-ups, the official intro, the banner art and a wiki link, plus a final notice a day before they end. Choosing the channel needs **Manage Server** or clearance 4. No channel shows the current setting and what gets posted; `off: True` stops the posts; `preview: True` shows you a bulletin for what is running now.
 ```
 /events schedule show: Headhunting banners only
 /events announce channel: #news
+/events announce preview: True
 ```
 
 ### `/wiki query:<anything>`
@@ -153,7 +154,14 @@ PRTS posts the reminder in the same channel and mentions you, or sends a DM if t
 ```
 
 ### `/status`
-Private: whether the narrator is connected, which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime.
+Private: whether the narrator is connected, which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
+
+### `/clearance view | levels | grant | revoke | block | unblock | list | require`
+Your security clearance and the staff tools: see [[Security Clearance]].
+```
+/clearance view
+/clearance grant user: @Texas level: 3
+```
 
 ### `/help [command:]`
 All commands with a menu, or one command's details and examples.
@@ -163,7 +171,7 @@ All commands with a menu, or one command's details and examples.
 ## Audio
 
 ### `/music ...`
-Join a voice channel first. Each song gets a now-playing panel with buttons; actions are logged with who did them.
+Join a voice channel first. Each song gets a now-playing panel with buttons; actions are logged with who did them. Clearance: the views (`nowplaying`, `queue`, `history`, `list`, `lyrics`) are open to everyone, playback and controls need 2, `stop` and `clear` need 4 or Manage Server.
 
 | Subcommand | What it does |
 |---|---|

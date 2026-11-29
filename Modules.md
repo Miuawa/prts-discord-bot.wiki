@@ -16,7 +16,7 @@ An AI narrator for roleplay channels. Players write in a roleplay channel (or us
 
 ```ini
 PRTS_MODULES=roleplay
-RP_OWNER_IDS=<your Discord user id>    # who may manage roleplay channels
+RP_OWNER_IDS=<your Discord user id>    # who may manage roleplay channels (clearance 5)
 ```
 
 Then copy the narrator kit template and edit it with your own rules and characters:
@@ -47,7 +47,7 @@ In Discord, run `/rp setchannel` in the channel you want.
 
 ## PRTS Control
 
-A **Linux desktop** tray icon and window to start, stop and autostart the services (the bot, the Claude Code narrator, the local model) without a terminal, with live logs. It is not part of the bot and needs no `PRTS_MODULES` entry.
+A desktop tray icon and window, for **Linux and Windows**, to start, stop and autostart the services (the bot, the Claude Code narrator, the local model) without a terminal, with live logs. It is not part of the bot and needs no `PRTS_MODULES` entry.
 
 ```bash
 # needs Python 3 with PyQt6 (e.g. python-pyqt6 / python3-pyqt6)
@@ -57,7 +57,18 @@ modules/control/linux/install.sh --no-autostart  # app-menu entry only
 
 A **Backups** row shows the last nightly backup and the next one, with Back up now, a Nightly checkbox, Logs and the backup folder (see [[Backups]]).
 
-Tray colours: green = all running, yellow = some, red = all off. Pick the services in `~/.config/prts-control/services.json` (copy it from `modules/control/linux/services.json`). No logo ships with the repo. There is no Windows version. Details: [modules/control/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/control/README.md).
+A **Clean-up** row picks how long the bot keeps attachments people send (1 hour / 1 day / 1 week / Keep all) and saved narrator chats (30 / 90 days / 1 year / Keep all), with **Custom...** for any value (see [[Configuration#clean-up]]).
+
+A **Terminal registry** row shows which device PRTS is running on and has **Take over** (see [[Configuration#one-copy-at-a-time]]).
+
+**Windows**: the same app (`modules/control/prts_control.py`), driving the `windows\` scripts instead of systemd: the local model (`start-llama.ps1`), the bot and the narrator, Start on login through the Startup folder, logs from `logs\*.log`, nightly backups as the scheduled task "PRTS bot backup".
+
+```powershell
+powershell -ExecutionPolicy Bypass -File modules\control\windows\install.ps1               # Start menu + start at login
+powershell -ExecutionPolicy Bypass -File modules\control\windows\install.ps1 -NoAutostart  # Start menu only
+```
+
+Tray colours: green = all running, yellow = some, red = all off. Pick the services in `~/.config/prts-control/services.json` (copy it from `modules/control/linux/services.json`). No logo ships with the repo. Details: [modules/control/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/control/README.md).
 
 ## Local model backend
 

@@ -11,8 +11,14 @@ Claude Code starts servers from `.mcp.json` only after you approve them. Approve
 ### Slash commands are missing
 Discord can take a while after the first registration. Restart the Discord client.
 
-### "Not authorized" or "Identity verification failed"
-The user isn't in `allowFrom` of `access.json`. See [[Installation#3-allow-people]].
+### "Insufficient permissions."
+The user's clearance is too low for that function. `/clearance view` shows theirs; `/clearance grant` raises it, or pair them in `access.json` for level 3. See [[Security Clearance]].
+
+### "Identity verification failed"
+The user is on the block list (`/clearance unblock`), or `dmPolicy` is `disabled` in `access.json`.
+
+### "Request limit reached."
+A cooldown for levels below 4. See [[Security Clearance#cooldowns]].
 
 ### Plain messages in a server channel are ignored
 The channel needs a `groups` entry in `access.json` (and an @mention, unless `requireMention` is false), or must be a roleplay channel.

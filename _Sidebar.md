@@ -5,6 +5,7 @@
 - [[Configuration]]
 - [[Commands]]
 - [[Modules]]
+- [[Security Clearance]]
 - [[Backups]]
 - [[Docker]]
 - [[Troubleshooting]]

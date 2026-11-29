@@ -15,7 +15,7 @@ With a Claude Pro/Max plan, `claude-code` costs nothing extra. Without one, `ant
 The bot is free (Apache 2.0) and nothing is locked. AI usage is billed by whoever provides it.
 
 **Who can use the bot?**
-Only the users you allow in `access.json`. Others are told they are not authorized.
+Everyone can use the instant commands. The AI, music playback and settings need a [[Security Clearance]] level: users you pair in `access.json` get the AI (level 3), and you can grant, revoke or block anyone with `/clearance`.
 
 **Can the AI change my files or settings because someone asked in Discord?**
 It shouldn't. Discord messages reach the AI as untrusted input, and the narrator is told never to change access, files or settings on request. Keep Claude Code's permission prompts on.

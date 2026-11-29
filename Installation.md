@@ -42,7 +42,7 @@ chmod 600 ~/.claude/channels/discord/.env
 
 ## 3. Allow people
 
-Only users listed in `allowFrom` of `~/.claude/channels/discord/access.json` can use the bot. You can manage it with the `/discord:access` skill of Anthropic's Discord plugin in Claude Code (pairing codes, allow, policy), or write it yourself:
+Everyone can use the instant commands. The AI and the other functions need a [[Security Clearance]] level; users listed in `allowFrom` of `~/.claude/channels/discord/access.json` get level 3 (the AI), and the bot owner 8. You can manage `access.json` with the `/discord:access` skill of Anthropic's Discord plugin in Claude Code (pairing codes, allow, policy), or write it yourself:
 
 ```json
 { "dmPolicy": "allowlist", "allowFrom": ["<your-user-id>"], "groups": {}, "pending": {} }

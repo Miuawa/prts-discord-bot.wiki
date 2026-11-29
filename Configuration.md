@@ -16,7 +16,33 @@ Copy [`.env.example`](https://github.com/Miuawa/prts-discord-bot/blob/main/.env.
 |---|---|---|
 | `DISCORD_BOT_TOKEN` | required | The bot token. |
 | `DISCORD_STATE_DIR` | `~/.claude/channels/discord` | Folder of the token `.env`, `access.json`, `bridge.key` and the attachment inbox. Set it in the real environment. |
-| `DISCORD_ACCESS_MODE` | unset | `static`: read `access.json` once and never write it (pairing off). |
+| `DISCORD_ACCESS_MODE` | unset | `static`: read `access.json` once and never write it (pairing off); `clearance.json` is read-only too. |
+
+| `PRTS_OWNER_ID` | unset | Another user who may press the Terminal Registry buttons; also [[Security Clearance]] level 7. |
+
+Who may use what is set with [[Security Clearance]] (`/clearance` in Discord, `clearance.json` next to `access.json`).
+
+## One copy at a time
+
+Two copies with the same token would answer every command twice, so PRTS keeps a pinned **Terminal Registry** message in the bot owner's DMs ("PRTS is running on *device*"). A copy started on another device asks there: **Run on B** or **Keep on A** (the owner or `PRTS_OWNER_ID` only; no answer in 10 minutes = B gives up). `takeover-bot.bat`, `linux/takeover.sh`, `--takeover` or PRTS Control's **Take over** switch without asking. A copy that gives up exits with code 4 and is not restarted.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_DUPLICATE` | `ask` | `ask`, `takeover` (switch without asking) or `refuse` (just exit). |
+| `PRTS_INSTANCE_NAME` | the computer name | The device name shown in the registry and `/status`. |
+| `PRTS_INSTANCE_CHANNEL` | the owner's DMs | A channel ID to keep the registry in. |
+
+## Clean-up
+
+Set in PRTS Control's Clean-up row (`cache/cleanup.json`, read at every run); a value in `.env` wins. 0 turns a rule off. Story logs are never deleted.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PRTS_INBOX_AFTER_REPLY_MINUTES` | `10` | Attachments people send are deleted this long after the reply. |
+| `PRTS_INBOX_KEEP_MINUTES` | `60` | ...and at the latest after this (0 keeps all). |
+| `PRTS_CHAT_LOGS_KEEP_DAYS` | `90` | Saved narrator chats in `logs/chat-logs/` are deleted after this. |
+| `PRTS_LOG_MAX_MB` | `5` | A `logs/*.log` over this size is cut to its newest part. |
+| `PRTS_CLEANUP_EVERY_MINUTES` | `10` | How often the clean-up runs. |
 
 ## Who answers `/prts`
 
