@@ -22,8 +22,8 @@ The levels follow the game: in the Prologue, PRTS verifies the Doctor with "Secu
 | 4 | Staff | Stop or clear the music, the `/events announce` channel, `/clearance view` others, `list`, `block`, `unblock` |
 | 5 | Senior Staff | Roleplay settings (`/rp setchannel`, `removechannel`, `reminders`), `/clearance grant` and `revoke` |
 | 6 | Officer | Grant up to level 5 |
-| 7 | Elite Operator | The narrator's permission prompts (Allow / Deny) |
-| 8 | Doctor | The bot owner: everything, and `/clearance require` |
+| 7 | Elite Operator | Everything except the two Doctor-only functions, with no cooldowns. Meant for trusted friends |
+| 8 | Doctor | The bot owner. Also the two Doctor-only functions, which always stay at 8: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS) and `/clearance require` |
 
 A level includes everything below it. Members with **Manage Server** count as staff (4) for music stop/clear and the update channel in their own server.
 
@@ -35,7 +35,7 @@ First match wins:
 2. A record made with `/clearance` (grant, revoke, block).
 3. `PRTS_OWNER_ID`: **7**.
 4. `RP_OWNER_IDS`: **5**.
-5. `allowFrom` in `access.json` (paired users): **3**.
+5. `allowFrom` in `access.json` (paired users): **3**, or what `/clearance paired` sets (1 to 7).
 6. Everyone else: **1** (`"defaultLevel"` in `clearance.json` can make it 2 or 3).
 
 So `access.json` keeps working: everyone you paired keeps the AI, and pairing a new user with `/discord:access pair` still gives them level 3. Channels opted in under `groups` keep their own rule for who may talk there (clearance only adds the block list and the AI cooldown).
@@ -53,7 +53,8 @@ All replies are private.
 | `block user: [reason:]` | 4+ | Put someone below you on the block list |
 | `unblock user:` | 4+ | Take them off it (back to their old level) |
 | `list` | 4+ | Everyone with a level other than the default |
-| `require function: [level:]` | 8 | Change the level a function needs; leave out `level` to reset it |
+| `paired [level:]` | 8 | The level everyone in `access.json` gets (default 3), for example 7 when they are all trusted friends; records from grant/revoke still win |
+| `require function: [level:]` | 8 | Change the level a function needs; leave out `level` to reset it. The Doctor-only functions cannot be moved |
 
 Nobody can change their own level, someone at or above their level, or the owner.
 
