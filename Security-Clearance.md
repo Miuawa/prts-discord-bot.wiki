@@ -1,15 +1,15 @@
 # Security clearance
 
-> `[PRTS]` Verification complete. Security clearance: 8. Welcome home, Doctor.
+> `[PRTS]` Verification complete. Special permissions level confirmed.
 
-PRTS is open to everyone for the instant commands. Every Discord user has a **security clearance** from 0 to 8, and each function needs a level. Below it, PRTS answers privately:
+PRTS is open to everyone for the instant commands. Every Discord user has a **security clearance** from 0 to 9, and each function needs a level. Below it, PRTS answers privately:
 
 ```
 [PRTS] Insufficient permissions.
 This function requires security clearance level 3 (Senior Operator). Your clearance: level 1 (Guest).
 ```
 
-The levels follow the game: in the Prologue, PRTS verifies the Doctor with "Security clearance: 8".
+The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Security clearance: 8". Above that, PRTS keeps a "special permissions level" that no one at Rhodes Island has, not even the Doctor (Vigilo, *Pignus*). PRTS was created by Priestess, so here level 9 is the bot owner, as PRTS's creator.
 
 ## Levels
 
@@ -22,8 +22,9 @@ The levels follow the game: in the Prologue, PRTS verifies the Doctor with "Secu
 | 4 | Staff | Stop or clear the music, the `/events announce` channel, `/clearance view` others, `list`, `block`, `unblock` |
 | 5 | Senior Staff | Roleplay settings (`/rp setchannel`, `removechannel`, `reminders`), `/clearance grant` and `revoke` |
 | 6 | Officer | Grant up to level 5 |
-| 7 | Elite Operator | Everything except the two Doctor-only functions, with no cooldowns. Meant for trusted friends |
-| 8 | Doctor | The bot owner. Also the two Doctor-only functions, which always stay at 8: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS) and `/clearance require` |
+| 7 | Elite Operator | Grant up to level 6 |
+| 8 | Doctor | Everything except the special permissions, with no cooldowns. Meant for trusted friends |
+| 9 | Priestess | The bot owner, with the special permissions, which always stay at 9: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS), `/clearance paired` and `/clearance require` |
 
 A level includes everything below it. Members with **Manage Server** count as staff (4) for music stop/clear and the update channel in their own server.
 
@@ -31,11 +32,11 @@ A level includes everything below it. Members with **Manage Server** count as st
 
 First match wins:
 
-1. The Discord application owner (or the owner of the team that owns it): **8**, fixed.
+1. The Discord application owner (or the owner of the team that owns it): **9**, fixed.
 2. A record made with `/clearance` (grant, revoke, block).
-3. `PRTS_OWNER_ID`: **7**.
+3. `PRTS_OWNER_ID`: **8**.
 4. `RP_OWNER_IDS`: **5**.
-5. `allowFrom` in `access.json` (paired users): **3**, or what `/clearance paired` sets (1 to 7).
+5. `allowFrom` in `access.json` (paired users): **3**, or what `/clearance paired` sets (1 to 8).
 6. Everyone else: **1** (`"defaultLevel"` in `clearance.json` can make it 2 or 3).
 
 So `access.json` keeps working: everyone you paired keeps the AI, and pairing a new user with `/discord:access pair` still gives them level 3. Channels opted in under `groups` keep their own rule for who may talk there (clearance only adds the block list and the AI cooldown).
@@ -48,13 +49,13 @@ All replies are private.
 |---|---|---|
 | `view [user:]` | everyone (others: 4+) | The personnel file: level, where it comes from, which functions it unlocks, cooldowns |
 | `levels` | everyone | Every level and what it unlocks |
-| `grant user: level: [note:]` | 5+ | Set a level for someone below you, up to your own level minus 1. They get a DM |
+| `grant user: level: [note:]` | 5+ | Set a level for someone below you, up to your own level minus 1 (the owner can grant up to 8). They get a DM |
 | `revoke user: [note:]` | 5+ | Back to level 1, also for paired users |
 | `block user: [reason:]` | 4+ | Put someone below you on the block list |
 | `unblock user:` | 4+ | Take them off it (back to their old level) |
 | `list` | 4+ | Everyone with a level other than the default |
-| `paired [level:]` | 8 | The level everyone in `access.json` gets (default 3), for example 7 when they are all trusted friends; records from grant/revoke still win |
-| `require function: [level:]` | 8 | Change the level a function needs; leave out `level` to reset it. The Doctor-only functions cannot be moved |
+| `paired [level:]` | 9 | The level everyone in `access.json` gets (default 3), for example 8 (Doctor) when they are all trusted friends; records from grant/revoke still win |
+| `require function: [level:]` | 9 | Change the level a function needs; leave out `level` to reset it. The special permissions cannot be moved |
 
 Nobody can change their own level, someone at or above their level, or the owner.
 

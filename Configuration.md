@@ -18,7 +18,7 @@ Copy [`.env.example`](https://github.com/Miuawa/prts-discord-bot/blob/main/.env.
 | `DISCORD_STATE_DIR` | `~/.claude/channels/discord` | Folder of the token `.env`, `access.json`, `bridge.key` and the attachment inbox. Set it in the real environment. |
 | `DISCORD_ACCESS_MODE` | unset | `static`: read `access.json` once and never write it (pairing off); `clearance.json` is read-only too. |
 
-| `PRTS_OWNER_ID` | unset | Another user who may press the Terminal Registry buttons; also [[Security Clearance]] level 7. |
+| `PRTS_OWNER_ID` | unset | Another user who may press the Terminal Registry buttons; also [[Security Clearance]] level 8. |
 
 Who may use what is set with [[Security Clearance]] (`/clearance` in Discord, `clearance.json` next to `access.json`).
 
