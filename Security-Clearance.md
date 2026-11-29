@@ -1,15 +1,15 @@
 # Security clearance
 
-> `[PRTS]` Verification complete. Special permissions level confirmed.
+> `[PRTS]` Verification complete. Special permissions level confirmed. Welcome home, Hierda.
 
-PRTS is open to everyone for the instant commands. Every Discord user has a **security clearance** from 0 to 9, and each function needs a level. Below it, PRTS answers privately:
+PRTS is open to everyone for the instant commands. Every Discord user has a **security clearance** from 0 to 9 (10 is shown, never held), and each function needs a level. Below it, PRTS answers privately:
 
 ```
 [PRTS] Insufficient permissions.
 This function requires security clearance level 3 (Senior Operator). Your clearance: level 1 (Guest).
 ```
 
-The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Security clearance: 8". Above that, PRTS keeps a "special permissions level" that no one at Rhodes Island has, not even the Doctor (Vigilo, *Pignus*). PRTS was created by Priestess, so here level 9 is the bot owner, as PRTS's creator.
+The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Security clearance: 8". Above that, PRTS keeps a "special permissions level" that no one at Rhodes Island has, not even the Doctor (Vigilo, *Pignus*). Here that is level 9, the bot owner, titled **Hierda**: Priestess called her "the second being from this civilization to interact with me" (15-12). Level **10 · Priestess** is PRTS's creator: `/clearance levels` shows it, but nobody holds it and it cannot be granted ("No registered members possess this clearance.").
 
 ## Levels
 
@@ -24,7 +24,7 @@ The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Secu
 | 6 | Officer | Grant up to level 5 |
 | 7 | Elite Operator | Grant up to level 6 |
 | 8 | Doctor | Everything except the special permissions, with no cooldowns. Meant for trusted friends |
-| 9 | Priestess | The bot owner, with the special permissions, which always stay at 9: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS), `/clearance paired` and `/clearance require` |
+| 9 | Hierda | The bot owner, with the special permissions, which always stay at 9: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS), `/clearance paired` and `/clearance require` |
 
 A level includes everything below it. Members with **Manage Server** count as staff (4) for music stop/clear and the update channel in their own server.
 
