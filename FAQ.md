@@ -6,7 +6,7 @@
 No. It's an unofficial fan project, not affiliated with Hypergryph, Studio Montagne, Yostar, Anthropic or Discord. It ships no game assets or story text; data is fetched at runtime from public community sources.
 
 **Do I need an AI to use PRTS?**
-No. Every command except `/prts`, "Ask PRTS" and the AI parts of `/rp` works without one.
+No. Every command except `/prts` and "Ask PRTS" works without one.
 
 **Which AI should I pick?**
 With a Claude Pro/Max plan, `claude-code` costs nothing extra. Without one, `anthropic` (pay per token) gives the best answers, and `openai-compatible` with a local model is free if your GPU can run one. `auto` mixes Claude Code and a fallback.
@@ -38,11 +38,14 @@ Yes, optionally: see [[Docker]]. Only the bot goes in the container; the Claude 
 **Is my data backed up?**
 On Linux, if you enable `prts-backup.timer`: settings, saved data and the token, every night, kept private. See [[Backups]].
 
-**Will the roleplay module stay as it is?**
-No, it's going to be redesigned, so its commands may change.
+**Where did `/rp` go?**
+The roleplay module was removed in 0.3.0 to be rebuilt as a separate add-on. See [[Modules]].
+
+**What does "work in progress" mean?**
+Those parts (the terminal look, narrator failover, some `/clearance` staff tools, the newest log features) work in our tests but haven't been tried everywhere yet, so details may change.
 
 **Where is the code for a command?**
-Since 0.2.2, each instant Arknights command has its own file in [`src/ark/`](https://github.com/Miuawa/prts-discord-bot/tree/main/src/ark) (for example `src/ark/operator.ts` for `/operator`), and `src/ark.ts` routes commands, buttons and menus to them. `/events`, `/enemy`, `/stage`, `/compare`, `/materials` and `/remind` are in `src/arkplus.ts`, and `/music` is in `src/music.ts`.
+Since 0.2.2, each instant Arknights command has its own file in [`src/ark/`](https://github.com/Miuawa/prts-discord-bot/tree/main/src/ark) (for example `src/ark/operator.ts` for `/operator`), and `src/ark.ts` routes commands, buttons and menus to them. `/events`, `/enemy`, `/stage`, `/compare`, `/materials` and `/remind` are in `src/plus/`, `/music` in `src/music/`, `/log` and `/archive` in `src/archive.ts`, and `/preferences` in `src/codename-command.ts`.
 
 **How can I help?**
 Bug reports and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/Miuawa/prts-discord-bot/blob/main/CONTRIBUTING.md). For security problems, see [SECURITY.md](https://github.com/Miuawa/prts-discord-bot/blob/main/SECURITY.md). If you'd like to say thanks: [Ko-fi](https://ko-fi.com/miuawa).

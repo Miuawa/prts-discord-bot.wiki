@@ -31,7 +31,7 @@ Nothing private is in the image: `.dockerignore` lets only `package.json`, `bun.
 | `cache/`, `data/` | `/app/cache`, `/app/data` | read-write |
 | `music/` | `/app/music` | read-only |
 
-For the roleplay kit or other paths, copy `docker/compose.override.example.yaml` to `compose.override.yaml` (git ignores it) and edit it.
+For other paths, copy `docker/compose.override.example.yaml` to `compose.override.yaml` (git ignores it) and edit it.
 
 | Variable (for compose) | Default | What it does |
 |---|---|---|

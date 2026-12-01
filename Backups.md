@@ -9,9 +9,9 @@ On Linux, `prts-backup.timer` runs `linux/backup.sh` every night at 03:30, or at
 | Saved | Not saved (downloads again or lives elsewhere) |
 |---|---|
 | `.env` (your settings) | The code (it's in git) and `node_modules` |
-| `cache/`: reminders, music history, saved links, roleplay players, announce channels, AI history | Game data tables (`cache/arkdata.json`, `cache/arkplus.json`) |
+| `cache/`: reminders, music history, saved links, codenames, preferences, the log archive, announce channels, AI history | Game data tables (`cache/arkdata.json`, `cache/arkplus.json`) |
 | The Discord state folder `~/.claude/channels/discord/`: token, `access.json`, `bridge.key` | Discord attachments (`inbox/`), logs, `data/` |
-| `~/.config/prts-control/` (PRTS Control's service list) | The roleplay kit: the [[Modules]] roleplay backup covers it |
+| `~/.config/prts-control/` (PRTS Control's service list) | Your own files outside the repo |
 
 ## Turn it on
 

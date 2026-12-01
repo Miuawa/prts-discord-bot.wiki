@@ -21,7 +21,7 @@ The user is on the block list (`/clearance unblock`), or `dmPolicy` is `disabled
 A cooldown for levels below 4. See [[Security Clearance#cooldowns]].
 
 ### Plain messages in a server channel are ignored
-The channel needs a `groups` entry in `access.json` (and an @mention, unless `requireMention` is false), or must be a roleplay channel.
+The channel needs a `groups` entry in `access.json` (and an @mention, unless `requireMention` is false).
 
 ### Claude Code bills an API key instead of your subscription
 `ANTHROPIC_API_KEY` is set in its environment. Keep that key only in a `.env` file the bot reads, not in your shell profile.

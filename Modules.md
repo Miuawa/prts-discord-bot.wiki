@@ -6,44 +6,9 @@ Bot modules are folders in `modules/<name>/`, enabled with `PRTS_MODULES=<name>`
 
 To write your own, see [docs/modules.md](https://github.com/Miuawa/prts-discord-bot/blob/main/docs/modules.md).
 
-## Roleplay
+## Roleplay (removed in 0.3.0)
 
-> **Note:** the roleplay system is going to be redesigned. Commands and settings here may change in a future version.
-
-An AI narrator for roleplay channels. Players write in a roleplay channel (or use `/rp act`), and the narrator answers with the next scene.
-
-**Enable it**
-
-```ini
-PRTS_MODULES=roleplay
-RP_OWNER_IDS=<your Discord user id>    # who may manage roleplay channels (clearance 5)
-```
-
-Then copy the narrator kit template and edit it with your own rules and characters:
-
-```bash
-cp -r modules/roleplay/kit roleplay-kit     # git ignores roleplay-kit/
-```
-
-In Discord, run `/rp setchannel` in the channel you want.
-
-**Commands**
-
-| Command | What it does |
-|---|---|
-| `/rp act text:` | Your character says or does something (AI) |
-| `/rp ooc text:` | Talk to the narrator out of character (AI) |
-| `/rp join character:` | Join, or switch character (AI) |
-| `/rp recap [focus:]` | A recap of the story so far (AI) |
-| `/rp players` | Who plays whom |
-| `/rp afk away:` | The narrator plays your character while you're away |
-| `/rp reminders minutes:` | Owner: turn reminders for recent players (0 = off) |
-| `/rp pause` / `/rp resume` | Stop or restart narration in this channel |
-| `/rp setchannel` / `/rp removechannel` / `/rp channels` | Owner: manage roleplay channels |
-
-**AI settings.** `RP_BACKEND`, `RP_MODEL`, `RP_BASE_URL`, `RP_API_KEY`, `RP_ANTHROPIC_API_KEY`, `RP_EFFORT` and the other `RP_*` settings work like their `PRTS_*` versions and fall back to them, so roleplay can share the `/prts` AI or use a different one. Full list: [modules/roleplay/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/roleplay/README.md).
-
-**Backups.** The kit is the only copy of your story. `modules/roleplay/linux/backup.sh` archives it; `prts-rp-backup.timer` runs it daily on Linux.
+The roleplay module (`/rp`) was removed in 0.3.0 so it can be rebuilt as a separate add-on. The [v0.2.3 release](https://github.com/Miuawa/prts-discord-bot/releases/tag/v0.2.3) still has it; if you still have `roleplay` in `PRTS_MODULES`, remove it (the bot logs a reminder at start-up).
 
 ## PRTS Control
 
@@ -72,7 +37,7 @@ Tray colours: green = all running, yellow = some, red = all off. Pick the servic
 
 ## Local model backend
 
-Not a module folder but a backend choice: point `/prts` (or roleplay) at a model on your own machine with any OpenAI-compatible server.
+Not a module folder but a backend choice: point `/prts` at a model on your own machine with any OpenAI-compatible server.
 
 | Server | `PRTS_BASE_URL` | Notes |
 |---|---|---|

@@ -18,9 +18,9 @@ The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Secu
 | 0 | Revoked | The block list: every command is refused, messages are ignored |
 | 1 | Guest | Everyone: all Arknights records, `/roll`, `/remind`, `/help`, `/status`, music views (queue, now playing, history, lyrics, list) |
 | 2 | Operator | Music playback and controls (play, search, radio, skip, pause, loop…), `/music voice` |
-| 3 | Senior Operator | The AI: `/prts`, "Ask PRTS", chatting by message or DM, and roleplay (act, ooc, join, recap, afk, pause, resume) |
+| 3 | Senior Operator | The AI: `/prts`, "Ask PRTS", chatting by message or DM, and add-on module commands |
 | 4 | Staff | Stop or clear the music, the `/events announce` channel, `/clearance view` others, `list`, `block`, `unblock` |
-| 5 | Senior Staff | Roleplay settings (`/rp setchannel`, `removechannel`, `reminders`), `/clearance grant` and `revoke` |
+| 5 | Senior Staff | Add-on module settings, changing someone else's codename, `/clearance grant` and `revoke` |
 | 6 | Officer | Grant up to level 5 |
 | 7 | Elite Operator | Grant up to level 6 |
 | 8 | Doctor | Everything except the special permissions, with no cooldowns. Meant for trusted friends |
@@ -60,7 +60,7 @@ Nobody can change their own level, someone at or above their level, or the owner
 
 ```
 /clearance view
-/clearance grant user: @Texas level: 3 note: roleplay player
+/clearance grant user: @Texas level: 3 note: trusted friend
 /clearance block user: @spammer reason: spam
 /clearance require function: Music playback level: 1
 ```
@@ -74,7 +74,7 @@ Levels below 4 have per-user limits. Over them, PRTS answers "Request limit reac
 | Instant commands, buttons and menus | 12 per 30 seconds |
 | Music | 8 per 20 seconds |
 | The AI | once per 5 seconds, 40 per hour |
-| Roleplay | 10 per minute, 120 per hour |
+| Add-on modules | 10 per minute, 120 per hour |
 
 ## Files
 

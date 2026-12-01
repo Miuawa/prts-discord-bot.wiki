@@ -4,7 +4,7 @@
 
 Most commands take `private: True`, so only you see the reply. Names of operators, materials, stages, enemies and wiki pages **autocomplete** as you type. Long replies get page buttons (◀ 1/N ▶). Some functions need a [[Security Clearance]] level (noted below); everything else is open to everyone.
 
-**Contents:** [Conversation](#conversation-ai) · [Arknights records](#arknights-records) · [Utilities](#utilities) · [Audio](#audio) · [Roleplay](#roleplay-module)
+**Contents:** [Conversation](#conversation-ai) · [Arknights records](#arknights-records) · [Utilities](#utilities) · [Audio](#audio)
 
 ---
 
@@ -154,7 +154,7 @@ PRTS posts the reminder in the same channel and mentions you, or sends a DM if t
 ```
 
 ### `/status`
-Private: whether the narrator is connected, which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
+Private: a self-verification readout of whether the narrator is connected (and whether the local model took over or can search the web), which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
 
 ### `/clearance view | levels | grant | revoke | block | unblock | list | require`
 Your security clearance and the staff tools: see [[Security Clearance]].
@@ -163,8 +163,23 @@ Your security clearance and the staff tools: see [[Security Clearance]].
 /clearance grant user: @Texas level: 3
 ```
 
+### `/preferences codename set | clear | list` · `/preferences terminal [on:]`
+- `codename set name: [user:]`: what PRTS calls you (or a friend, clearance 5) in its answers ("Welcome home, Texas."). `clear` removes it, `list` shows everyone's.
+- `terminal on: true` *(work in progress)*: every answer comes to you alone as plain terminal text, like the PRTS terminal: the command typed back, `> accessing … records...`, the text, `-- sections --`, no pictures, and the card's links listed under the block. Short replies become `> …` and `error: …` lines. `/music` and `/events announce` stay classic. Off by default (`PRTS_TERMINAL_STYLE=on` changes the default).
+```
+/preferences codename set name: Texas
+/preferences terminal on: true
+```
+
+### Log to PRTS (message command) · `/log start | end | status`
+- Right-click a message › Apps › **Log to PRTS**: "Real-time logging activated. The previous statement has been committed to the database." The message becomes an archive record.
+- `/log start [name:] [sealed:]` (clearance 4): records the channel's conversation, slash commands and PRTS's answers included, until `/log end` (or 2000 messages / 6 hours). A live `> recording` line shows the progress. `sealed: true` keeps the record to you and staff.
+
+### `/archive list | view | rename | seal | redact | delete`
+Browse the records: `list` in pages with a menu to open one, `view record:` (number or name, autocompletes), `rename`, `seal` (others see `> log found: ???`), `redact word:` (shown as `█████`, can be undone) and `delete`. Freed numbers are reused.
+
 ### `/help [command:]`
-All commands with a menu, or one command's details and examples.
+An overview, then one page per group (Conversation, Utilities, Arknights records, Myrtle, Audio, Security clearance) with ◀ ▶ buttons and a details menu on each page. `command:` suggests as you type.
 
 ---
 
@@ -196,9 +211,3 @@ Plays an operator's official voice line (random unless you pick) and shows its t
 ```
 /music voice operator: Amiya line: Greeting language: English
 ```
-
----
-
-## Roleplay (module)
-
-Only present when the [[Modules#roleplay]] module is enabled. `/rp act`, `ooc`, `join`, `recap`, `afk`, `players`, `pause`, `resume`, `reminders`, `setchannel`, `removechannel`, `channels`. See the module page; this system is going to be redesigned.
