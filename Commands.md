@@ -156,7 +156,7 @@ PRTS posts the reminder in the same channel and mentions you, or sends a DM if t
 ### `/status`
 Private: whether the narrator is connected, which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
 
-### `/clearance view | levels | grant | revoke | block | unblock | list | paired | require`
+### `/clearance view | levels | grant | revoke | block | unblock | list | require`
 Your security clearance and the staff tools: see [[Security Clearance]].
 ```
 /clearance view

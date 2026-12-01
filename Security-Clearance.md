@@ -24,7 +24,7 @@ The levels follow the game. In the Prologue, PRTS verifies the Doctor with "Secu
 | 6 | Officer | Grant up to level 5 |
 | 7 | Elite Operator | Grant up to level 6 |
 | 8 | Doctor | Everything except the special permissions, with no cooldowns. Meant for trusted friends |
-| 9 | Hierda | The bot owner, with the special permissions, which always stay at 9: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS), `/clearance paired` and `/clearance require` |
+| 9 | Hierda | The bot owner, with the special permissions, which always stay at 9: the narrator's permission prompts (Allow / Deny, which let the AI act on the computer running PRTS) and `/clearance require` |
 
 A level includes everything below it. Members with **Manage Server** count as staff (4) for music stop/clear and the update channel in their own server.
 
@@ -36,7 +36,7 @@ First match wins:
 2. A record made with `/clearance` (grant, revoke, block).
 3. `PRTS_OWNER_ID`: **8**.
 4. `RP_OWNER_IDS`: **5**.
-5. `allowFrom` in `access.json` (paired users): **3**, or what `/clearance paired` sets (1 to 8).
+5. `allowFrom` in `access.json` (paired users): **3** (can be raised by hand with `"pairedLevel"` in the `clearance` section of `access.json`).
 6. Everyone else: **1** (`"defaultLevel"` in `clearance.json` can make it 2 or 3).
 
 So `access.json` keeps working: everyone you paired keeps the AI, and pairing a new user with `/discord:access pair` still gives them level 3. Channels opted in under `groups` keep their own rule for who may talk there (clearance only adds the block list and the AI cooldown).
@@ -54,7 +54,6 @@ All replies are private.
 | `block user: [reason:]` | 4+ | Put someone below you on the block list |
 | `unblock user:` | 4+ | Take them off it (back to their old level) |
 | `list` | 4+ | Everyone with a level other than the default |
-| `paired [level:]` | 9 | The level everyone in `access.json` gets (default 3), for example 8 (Doctor) when they are all trusted friends; records from grant/revoke still win |
 | `require function: [level:]` | 9 | Change the level a function needs; leave out `level` to reset it. The special permissions cannot be moved |
 
 Nobody can change their own level, someone at or above their level, or the owner.
