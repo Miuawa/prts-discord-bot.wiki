@@ -4,7 +4,9 @@
 
 Most commands take `private: True`, so only you see the reply. Names of operators, materials, stages, enemies and wiki pages **autocomplete** as you type. Long replies get page buttons (◀ 1/N ▶). Some functions need a [[Security Clearance]] level (noted below); everything else is open to everyone.
 
-**Contents:** [Conversation](#conversation-ai) · [Arknights records](#arknights-records) · [Utilities](#utilities) · [Audio](#audio)
+**Contents:** [Conversation](#conversation-ai) · [Utilities](#utilities) · [Arknights records](#arknights-records) · [Myrtle](#myrtle) · [Audio](#audio) · [Security clearance](#security-clearance)
+
+The sections follow the groups of `/help`.
 
 ---
 
@@ -20,6 +22,46 @@ The only core command answered by the AI. Ask about Arknights story and characte
 
 ### Ask PRTS (message command)
 Right-click a message → **Apps** → **Ask PRTS**. PRTS gets that message, its author and its attachments. Needs clearance 3.
+
+---
+
+## Utilities
+
+### `/roll dice | coin | choose`
+- `dice [dice:] [reason:]`: default 1d20. Several dice and modifiers (`2d6+3`, `1d20+1d4-1`), keep highest/lowest (`4d6kh3`, `2d20kl1`), percentile (`d%`). Up to 100 dice.
+- `coin [count:] [call:] [heads:] [reason:]`: up to 100 coins with a tally; `heads: 70` weights the coin.
+- `choose options:<a | b | c> [reason:]`: PRTS picks one, without hesitation.
+```
+/roll dice dice: 4d6kh3 reason: Strength
+/roll choose options: tea | coffee | juice
+```
+
+### `/remind add in:<time> message:<text>` · `list` · `cancel id:<n>`
+PRTS posts the reminder in the same channel and mentions you, or sends a DM if the channel can't be reached. Up to 25 pending reminders each.
+```
+/remind add in: 2h message: Collect base production
+```
+
+### `/status`
+Private: a self-verification readout of whether the narrator is connected (and whether the local model took over or can search the web), which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
+
+### `/preferences codename set | clear | list` · `/preferences terminal [on:]`
+- `codename set name: [user:]`: what PRTS calls you (or a friend, clearance 5) in its answers ("Welcome home, Texas."). `clear [user:]` removes it, `list` shows everyone's.
+- `terminal on: true` *(work in progress)*: every answer comes to you alone as plain terminal text, like the PRTS terminal: the command typed back, `> accessing … records...`, the text, `-- sections --`, no pictures, and the card's links listed under the block. Short replies become `> …` and `error: …` lines. `/music` and `/events announce` stay classic. Off by default (`PRTS_TERMINAL_STYLE=on` changes the default).
+```
+/preferences codename set name: Texas
+/preferences terminal on: true
+```
+
+### Log to PRTS (message command) · `/log start | end | status`
+- Right-click a message › Apps › **Log to PRTS**: "Real-time logging activated. The previous statement has been committed to the database." The message becomes an archive record.
+- `/log start [name:] [sealed:]` (clearance 4): records the channel's conversation, slash commands and PRTS's answers included, until `/log end` (or 2000 messages / 6 hours). A live `> recording` line shows the progress. `sealed: true` keeps the record to you and staff.
+
+### `/archive list | view | rename | seal | redact | delete`
+Browse the records: `list [user:] [search:]` in pages with a menu to open one (`user` only records with messages by that person, `search` only records containing that text), `view record:` (number or name, autocompletes), `rename`, `seal sealed:` (true seals, false unseals; others see `> log found: ???`), `redact word:` (shown as `█████`, can be undone) and `delete`. Freed numbers are reused.
+
+### `/help [command:]`
+An overview, then one page per group (Conversation, Utilities, Arknights records, Myrtle, Audio, Security clearance) with ◀ ▶ buttons and a details menu on each page. `command:` suggests as you type.
 
 ---
 
@@ -110,6 +152,13 @@ Finds an EN story chapter with a short synopsis and a link to [Timo's story read
 /story query: 15-12
 ```
 
+### `/help command: links`
+Useful sites: the wiki, story reader, Myrtle, Penguin Statistics, planners, and the community sheets PRTS uses.
+
+---
+
+## Myrtle
+
 ### `/myrtle ...`
 Public player data from [myrtle.moe](https://myrtle.moe). `player:` takes a name, Name#1234, a UID or a myrtle.moe link; `user:` takes a Discord user who linked their account.
 
@@ -130,56 +179,6 @@ Public player data from [myrtle.moe](https://myrtle.moe). `player:` takes a name
 /myrtle link player: Doctor#1234
 /myrtle roster sort: Masteries
 ```
-
-### `/help command: links`
-Useful sites: the wiki, story reader, Myrtle, Penguin Statistics, planners, and the community sheets PRTS uses.
-
----
-
-## Utilities
-
-### `/roll dice | coin | choose`
-- `dice [dice:] [reason:]`: default 1d20. Several dice and modifiers (`2d6+3`, `1d20+1d4-1`), keep highest/lowest (`4d6kh3`, `2d20kl1`), percentile (`d%`). Up to 100 dice.
-- `coin [count:] [call:] [heads:] [reason:]`: up to 100 coins with a tally; `heads: 70` weights the coin.
-- `choose options:<a | b | c> [reason:]`: PRTS picks one, without hesitation.
-```
-/roll dice dice: 4d6kh3 reason: Strength
-/roll choose options: tea | coffee | juice
-```
-
-### `/remind add in:<time> message:<text>` · `list` · `cancel id:<n>`
-PRTS posts the reminder in the same channel and mentions you, or sends a DM if the channel can't be reached. Up to 25 pending reminders each.
-```
-/remind add in: 2h message: Collect base production
-```
-
-### `/status`
-Private: a self-verification readout of whether the narrator is connected (and whether the local model took over or can search the web), which AI answers `/prts` and each module and whether it can be reached, waiting requests, and uptime (the device name from clearance 3).
-
-### `/clearance view | levels | grant | revoke | block | unblock | list | require`
-Your security clearance and the staff tools: see [[Security Clearance]].
-```
-/clearance view
-/clearance grant user: @Texas level: 3
-```
-
-### `/preferences codename set | clear | list` · `/preferences terminal [on:]`
-- `codename set name: [user:]`: what PRTS calls you (or a friend, clearance 5) in its answers ("Welcome home, Texas."). `clear` removes it, `list` shows everyone's.
-- `terminal on: true` *(work in progress)*: every answer comes to you alone as plain terminal text, like the PRTS terminal: the command typed back, `> accessing … records...`, the text, `-- sections --`, no pictures, and the card's links listed under the block. Short replies become `> …` and `error: …` lines. `/music` and `/events announce` stay classic. Off by default (`PRTS_TERMINAL_STYLE=on` changes the default).
-```
-/preferences codename set name: Texas
-/preferences terminal on: true
-```
-
-### Log to PRTS (message command) · `/log start | end | status`
-- Right-click a message › Apps › **Log to PRTS**: "Real-time logging activated. The previous statement has been committed to the database." The message becomes an archive record.
-- `/log start [name:] [sealed:]` (clearance 4): records the channel's conversation, slash commands and PRTS's answers included, until `/log end` (or 2000 messages / 6 hours). A live `> recording` line shows the progress. `sealed: true` keeps the record to you and staff.
-
-### `/archive list | view | rename | seal | redact | delete`
-Browse the records: `list` in pages with a menu to open one, `view record:` (number or name, autocompletes), `rename`, `seal` (others see `> log found: ???`), `redact word:` (shown as `█████`, can be undone) and `delete`. Freed numbers are reused.
-
-### `/help [command:]`
-An overview, then one page per group (Conversation, Utilities, Arknights records, Myrtle, Audio, Security clearance) with ◀ ▶ buttons and a details menu on each page. `command:` suggests as you type.
 
 ---
 
@@ -210,4 +209,15 @@ Join a voice channel first. Each song gets a now-playing panel with buttons; act
 Plays an operator's official voice line (random unless you pick) and shows its text. Languages: Japanese (default), English, Chinese, Korean. Stop the music player first if it is using the channel.
 ```
 /music voice operator: Amiya line: Greeting language: English
+```
+
+---
+
+## Security clearance
+
+### `/clearance view | levels | grant | revoke | block | unblock | list | require`
+Your security clearance and the staff tools: see [[Security Clearance]].
+```
+/clearance view
+/clearance grant user: @Texas level: 3
 ```
