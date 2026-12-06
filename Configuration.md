@@ -105,6 +105,7 @@ Module settings are on the [[Modules]] page.
 | Variable | Default | What it does |
 |---|---|---|
 | `PRTS_TERMINAL_STYLE` | `off` | `on` makes the terminal look *(work in progress)* the default for people who never chose with `/preferences terminal`. |
+| `PRTS_EMOJI` | `on` | `off` stops PRTS from uploading its custom emoji (class icons, stars, LMD, materials) to its own Discord application; cards then show plain text. |
 | `PRTS_WEB_SEARCH` | `off` | `on` lets local and other API models search the web and read links in the message (Exa's free hosted search, no key; only the query is sent). Answers end with a small Sources line. |
 | `PRTS_NARRATOR_WAIT` | `90` | With `PRTS_BACKEND=auto` *(work in progress)*: seconds of narrator silence (usage limit, stuck) before the fallback model answers. `0` turns it off. |
 | `PRTS_NARRATOR_RETRY` | `15` | Minutes the fallback keeps answering before the narrator is tried again. Any narrator reply ends it at once. |

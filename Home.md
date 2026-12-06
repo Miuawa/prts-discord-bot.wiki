@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Miuawa/prts-discord-bot/main/docs/banner.png" alt="PRTS: Primitive Rhodes Island Terminal Service" width="100%">
+
 # PRTS terminal · Wiki
 
 > `[PRTS]` Welcome home, Doctor. This archive holds the operating manual for the PRTS Discord bot.
@@ -19,6 +21,17 @@ This wiki describes **version 0.3.0**.
 | [[Docker]] | Optional: run the bot in a locked-down container |
 | [[Troubleshooting]] | Common problems and how to fix them |
 | [[FAQ]] | Short answers to common questions |
+
+## What it looks like
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/Miuawa/prts-discord-bot/main/docs/screenshots/operator.png" alt="/operator card"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/Miuawa/prts-discord-bot/main/docs/screenshots/materials.png" alt="/materials with item icons"></td>
+</tr>
+</table>
+
+More in the [README](https://github.com/Miuawa/prts-discord-bot#screenshots).
 
 ## At a glance
 

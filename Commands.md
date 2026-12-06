@@ -13,6 +13,8 @@ The sections follow the groups of `/help`.
 ## Conversation (AI)
 
 ### `/prts message:<anything>`
+<img src="https://arknights.wiki.gg/images/PRTS.png" alt="" width="56" align="right">
+
 The only core command answered by the AI. Ask about Arknights story and characters, game mechanics, or anything else. PRTS searches the wiki, the story scripts and the web when needed, and cites sources. A "Retrieving records..." reply comes first for long questions. Needs clearance 3.
 
 ```
@@ -61,6 +63,8 @@ Private: a self-verification readout of whether the narrator is connected (and w
 Browse the records: `list [user:] [search:]` in pages with a menu to open one (`user` only records with messages by that person, `search` only records containing that text), `view record:` (number or name, autocompletes), `rename`, `seal sealed:` (true seals, false unseals; others see `> log found: ???`), `redact word:` (shown as `█████`, can be undone) and `delete`. Freed numbers are reused.
 
 ### `/help [command:]`
+<img src="https://arknights.wiki.gg/images/PRTS.png" alt="" width="56" align="right">
+
 An overview, then one page per group (Conversation, Utilities, Arknights records, Myrtle, Audio, Security clearance) with ◀ ▶ buttons and a details menu on each page. `command:` suggests as you type.
 
 ---
@@ -68,12 +72,16 @@ An overview, then one page per group (Conversation, Utilities, Arknights records
 ## Arknights records
 
 ### `/operator name:<operator>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_002_amiya.png" alt="" width="56" align="right">
+
 A compact, wiki-style card: rarity, class, branch, position, faction, trait, summons, tags, how to get them, tier, alternate versions, skills, modules with a rating, and E2 art. Buttons open **Skills** (one skill per page with its icon: activation, SP recovery, SP cost, initial SP, duration and effect at Lv7 and Masteries 1 to 3), **Modules**, **Outfits**, **Base skills** and **Materials**, plus links to the wiki, Myrtle, story records and voice lines. For NPCs it shows a wiki summary and story appearances.
 ```
 /operator name: Texas
 ```
 
 ### `/skin operator:<operator> [outfit:<outfit>]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_003_kalts.png" alt="" width="56" align="right">
+
 Without `outfit`: a menu and a list of every outfit with its line, how to get it, the artist, and which have animated art or chibis. With `outfit`: the full art, artist, release date and links.
 ```
 /skin operator: Reed the Flame Shadow
@@ -81,6 +89,8 @@ Without `outfit`: a menu and a list of every outfit with its line, how to get it
 ```
 
 ### `/tier [tier:] [class:] [operator:]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_103_angel.png" alt="" width="56" align="right">
+
 The fan-made AK Tier List (global server, full investment). No options: every grade, one page each. `tier` (EX to C-) and `class` filter. `operator` shows one operator's grade, the sheet's assessment and rating history. Refreshed every 6 hours.
 ```
 /tier tier: S+
@@ -89,18 +99,24 @@ The fan-made AK Tier List (global server, full investment). No options: every gr
 ```
 
 ### `/farm material:<material>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/item/MTL_SL_G2.png" alt="" width="56" align="right">
+
 The 10 most sanity-efficient stages for a material, with relative efficiency and drop rate (PeterYR sheet, Penguin Statistics data).
 ```
 /farm material: Device
 ```
 
 ### `/recruit tags:<tag, tag, ...>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/item/TKT_RECRUIT.png" alt="" width="56" align="right">
+
 Enter up to 5 recruitment tags, separated by commas. PRTS lists every combination that guarantees a 4★ or better (9:00:00 timer), plus 1★ Robot combos.
 ```
 /recruit tags: Top Operator, Defender, Slow
 ```
 
 ### `/base [operator:] [team:] [facility:]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_124_kroos.png" alt="" width="56" align="right">
+
 Base (RIIC) skills and team combos. `operator`: their base skills, best facilities and the teams they fit. `team`: a combo's effect in plain words and its members. `facility` (Multi-facility, Control Center, Factory, Trading Post): every combo for it. No option: an overview.
 ```
 /base operator: Proviso
@@ -108,30 +124,40 @@ Base (RIIC) skills and team combos. `operator`: their base skills, best faciliti
 ```
 
 ### `/materials operator:<name> [goal:]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/item/GOLD.png" alt="" width="56" align="right">
+
 Materials and LMD for a goal: Elite 1, Elite 2, skill levels 2 to 7, all masteries, all modules, or everything. Buttons switch goals.
 ```
 /materials operator: Exusiai goal: All masteries (M3)
 ```
 
 ### `/compare operator1:<name> operator2:<name>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_136_hsguma.png" alt="" width="56" align="right">
+
 Two operators side by side: maximum stats, tier, modules with their community grade, and the tier sheet's verdict, in Operator 1 | Compare | Operator 2 tabs.
 ```
 /compare operator1: Saria operator2: Hoshiguma
 ```
 
 ### `/stage name:<code or name>`
+<img src="https://arknights.wiki.gg/images/Sanity_icon.png" alt="" width="56" align="right">
+
 Sanity cost, recommended level, drops and rates, first-clear rewards, and the enemies (Leaders first).
 ```
 /stage name: 4-6
 ```
 
 ### `/enemy name:<enemy>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_1506_patrt.png" alt="" width="56" align="right">
+
 The enemy handbook: class, type, attack, HP, ATK, DEF, RES, speed, range, weight, immunities and abilities, plus stronger stage versions. Some story characters show their wiki portrait; multi-version enemies get buttons.
 ```
 /enemy name: Originium Slug
 ```
 
 ### `/events schedule [show:]` · `/events announce [channel:] [off:] [preview:]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/item/DIAMOND_SHD.png" alt="" width="56" align="right">
+
 `schedule` lists running and upcoming events and headhunting banners with countdowns, in your own time zone. `show` picks events only, banners only, or both.
 `announce` picks the channel for automatic bulletins: new story records, and events and headhunting banners when they start, one card each with the type, dates, free and featured operators or the 6★ and 5★ rate-ups, the official intro, the banner art and a wiki link, plus a final notice a day before they end. Choosing the channel needs **Manage Server** or clearance 4. No channel shows the current setting and what gets posted; `off: True` stops the posts; `preview: True` shows you a bulletin for what is running now.
 ```
@@ -141,12 +167,16 @@ The enemy handbook: class, type, attack, HP, ATK, DEF, RES, speed, range, weight
 ```
 
 ### `/wiki query:<anything>`
+<img src="https://arknights.wiki.gg/images/Rhodes_Island.png" alt="" width="56" align="right">
+
 The best matching page on the [Arknights Terra Wiki](https://arknights.wiki.gg): picture, summary, key facts, section links and related pages.
 ```
 /wiki query: Kazdel
 ```
 
 ### `/story query:<stage code, title or event>`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_202_demkni.png" alt="" width="56" align="right">
+
 Finds an EN story chapter with a short synopsis and a link to [Timo's story reader](https://arknights.timo.beer).
 ```
 /story query: 15-12
@@ -160,6 +190,8 @@ Useful sites: the wiki, story reader, Myrtle, Penguin Statistics, planners, and 
 ## Myrtle
 
 ### `/myrtle ...`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_151_myrtle.png" alt="" width="56" align="right">
+
 Public player data from [myrtle.moe](https://myrtle.moe). `player:` takes a name, Name#1234, a UID or a myrtle.moe link; `user:` takes a Discord user who linked their account.
 
 | Subcommand | Shows |
@@ -206,6 +238,8 @@ Join a voice channel first. Each song gets a now-playing panel with buttons; act
 ```
 
 ### `/music voice operator:<name> [line:] [language:]`
+<img src="https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_102_texas.png" alt="" width="56" align="right">
+
 Plays an operator's official voice line (random unless you pick) and shows its text. Languages: Japanese (default), English, Chinese, Korean. Stop the music player first if it is using the channel.
 ```
 /music voice operator: Amiya line: Greeting language: English
@@ -216,6 +250,8 @@ Plays an operator's official voice line (random unless you pick) and shows its t
 ## Security clearance
 
 ### `/clearance view | levels | grant | revoke | block | unblock | list | require`
+<img src="https://arknights.wiki.gg/images/PRTS.png" alt="" width="56" align="right">
+
 Your security clearance and the staff tools: see [[Security Clearance]].
 ```
 /clearance view
