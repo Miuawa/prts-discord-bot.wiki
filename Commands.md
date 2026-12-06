@@ -68,7 +68,7 @@ An overview, then one page per group (Conversation, Utilities, Arknights records
 ## Arknights records
 
 ### `/operator name:<operator>`
-A compact, wiki-style card: rarity, class, branch, position, faction, trait, summons, tags, how to get them, tier, alternate versions, modules with a rating, and E2 art. Buttons open **Modules**, **Outfits**, **Base skills** and **Materials**, plus links to the wiki, Myrtle, story records and voice lines. For NPCs it shows a wiki summary and story appearances.
+A compact, wiki-style card: rarity, class, branch, position, faction, trait, summons, tags, how to get them, tier, alternate versions, skills, modules with a rating, and E2 art. Buttons open **Skills** (one skill per page with its icon: activation, SP recovery, SP cost, initial SP, duration and effect at Lv7 and Masteries 1 to 3), **Modules**, **Outfits**, **Base skills** and **Materials**, plus links to the wiki, Myrtle, story records and voice lines. For NPCs it shows a wiki summary and story appearances.
 ```
 /operator name: Texas
 ```
