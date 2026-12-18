@@ -49,6 +49,10 @@ Set in PRTS Control's Clean-up row (`cache/cleanup.json`, read at every run); a 
 | Variable | Default | What it does |
 |---|---|---|
 | `PRTS_BACKEND` | `claude-code` | `claude-code`, `anthropic`, `openai-compatible` or `auto`. |
+| `PRTS_BACKENDS` | unset | Several in priority order with fallback, e.g. `claude-code,local,api,anthropic`. The first available one answers; when a call fails the next one answers the same message. Wins over `PRTS_BACKEND`; PRTS Control's Model row (`cache/models.json`) wins over both. |
+| `PRTS_ROUTE_RETRY` | `5` | Minutes a backend whose call failed is skipped. |
+| `PRTS_REMOTE_BASE_URL`, `PRTS_REMOTE_MODEL`, `PRTS_REMOTE_API_KEY` | unset | The `api` backend: a hosted OpenAI-compatible service (OpenRouter, OpenAI, ...). |
+| `PRTS_ANTHROPIC_MODEL` | unset | Model for the `anthropic` backend when it is one of several. |
 | `PRTS_AUTO_FALLBACK` | `openai-compatible` | The API backend `auto` uses while no narrator is connected. |
 | `PRTS_MODEL` | `claude-sonnet-5-5` (anthropic) / `local` | Model id. |
 | `PRTS_BASE_URL` | `http://127.0.0.1:8081/v1` | OpenAI-compatible server, up to `/v1`. |

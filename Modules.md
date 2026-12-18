@@ -20,6 +20,10 @@ modules/control/linux/install.sh                 # app-menu entry + start at log
 modules/control/linux/install.sh --no-autostart  # app-menu entry only
 ```
 
+A **Model** row stands for everything that can answer `/prts`: **Backends...** switches on the Claude narrator, the local model, a hosted OpenAI-compatible API and the Anthropic API, and sets their order (drag or Up/Down). PRTS answers with the first one that is available and falls back down the list when one fails (see [[Configuration#who-answers-prts]]). Start / Stop and Start on login act on the switched-on backends that run on this computer; the narrator's terminal opens from the row's **Logs** window. The order is saved in `cache/models.json`, which the bot re-reads at its next message; keys stay in `.env`.
+
+**Settings...** holds how PRTS addresses you (Doctor by default, your account name, or a name you type) and the **Look**: the PRTS theme (near-black, PRTS red, the PRTS diamond on each row) or **System**, a plain Windows 11 style app with green / yellow / grey status dots.
+
 A **Backups** row shows the last nightly backup and the next one, with Back up now, a Nightly checkbox, Logs and the backup folder (see [[Backups]]).
 
 A **Clean-up** row picks how long the bot keeps attachments people send (1 hour / 1 day / 1 week / Keep all) and saved narrator chats (30 / 90 days / 1 year / Keep all), with **Custom...** for any value (see [[Configuration#clean-up]]).
@@ -33,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File modules\control\windows\install.ps1    
 powershell -ExecutionPolicy Bypass -File modules\control\windows\install.ps1 -NoAutostart  # Start menu only
 ```
 
-Tray colours: green = all running, yellow = some, red = all off. Pick the services in `~/.config/prts-control/services.json` (copy it from `modules/control/linux/services.json`). No logo ships with the repo. Details: [modules/control/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/control/README.md).
+Tray icon: the PRTS logo with a status mark, red (green in the System look) = all running, amber = some running or changing, grey = all off. Pick the services in `~/.config/prts-control/services.json` (copy it from `modules/control/linux/services.json`); `"backend"` puts an entry into the Model row. Details: [modules/control/README.md](https://github.com/Miuawa/prts-discord-bot/blob/main/modules/control/README.md).
 
 ## Local model backend
 
@@ -59,4 +63,4 @@ On Linux: set `LLAMA_MODEL=<user>/<model>-GGUF:<quant>` in `.env`, run `linux/in
 
 **Images**: the model needs its vision projector (mmproj). Add `--image-max-tokens 1024` so photos stay small; `PRTS_VISION=off` stops sending them.
 
-**Mixing**: `PRTS_BACKEND=auto` uses the Claude Code narrator while it is connected and your local model otherwise.
+**Mixing**: `PRTS_BACKENDS=claude-code,local` uses the Claude Code narrator while it answers and your local model otherwise, or when a call fails (`PRTS_BACKEND=auto` does the same). Add `api` (a hosted service) or `anthropic` for more fallbacks.
